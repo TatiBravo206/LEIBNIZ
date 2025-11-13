@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Super Leibniz Bros</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="img/leibniz.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- MENÚ PRINCIPAL -->
+  <div id="menu">
+    <h1>SUPER LEIBNIZ BROS</h1>
+    <div class="menu-buttons">
+      <button id="playBtn">Jugar</button>
+      <button id="instructionsBtn">Instrucciones</button>
+      <button id="exitBtn">Salir</button>
+    </div>
+    <div id="instructions" class="hidden">
+      <h2>Cómo jugar</h2>
+      <p>Usa las flechas o las teclas <b>A / D / Espacio</b> para moverte y saltar.</p>
+      <p>Responde las preguntas sobre <b>Leibniz</b> y <b>vectores</b> para liberar al sabio y llegar a la meta 🏁.</p>
+      <button id="backBtn">Volver</button>
+    </div>
+  </div>
+
+  <!-- JUEGO -->
+  <div id="ui" class="hidden">
+    <h1 id="hint">Super Leibniz Bros</h1>
+    <p id="hint">Resuelve las preguntas sobre Leibniz y vectores para llegar a la meta.</p>
+  </div>
+
+  <div id="viewport" class="hidden">
+    <div id="world">
+      <!-- Leibniz atrapado -->
+      <div id="leibniz" class="trapped" style="left:2170px; top:150px;"></div>
+      <!-- Jugador -->
+      <div id="player" class="idle"></div>
+
+      <!-- Suelo -->
+      <div class="platform" style="left:0; top:420px; width:7000px;"></div>
+
+      <!-- Obstáculos -->
+      <div class="wall" style="left:700px; top:300px;"></div>
+      <div class="wall" style="left:1300px; top:300px;"></div>
+      <div class="wall" style="left:1900px; top:300px;"></div>
+      <div class="wall" style="left:2500px; top:300px;"></div>
+      <div class="wall" style="left:3100px; top:300px;"></div>
+      <div class="wall" style="left:3700px; top:300px;"></div>
+      <div class="wall" style="left:4300px; top:300px;"></div>
+      <div class="wall" style="left:4900px; top:300px;"></div>
+      <div class="wall" style="left:5500px; top:300px;"></div>
+      <div class="wall" style="left:6100px; top:300px;"></div>
+
+      <!-- Tuberías -->
+      <div class="door closed" id="door0" style="left:600px; top:318px;"></div>
+      <div class="door closed" id="door1" style="left:1200px; top:318px;"></div>
+      <div class="door closed" id="door2" style="left:1800px; top:318px;"></div>
+      <div class="door closed" id="door3" style="left:2400px; top:318px;"></div>
+      <div class="door closed" id="door4" style="left:3000px; top:318px;"></div>
+      <div class="door closed" id="door5" style="left:3600px; top:318px;"></div>
+      <div class="door closed" id="door6" style="left:4200px; top:318px;"></div>
+      <div class="door closed" id="door7" style="left:4800px; top:318px;"></div>
+      <div class="door closed" id="door8" style="left:5400px; top:318px;"></div>
+      <div class="door closed" id="door9" style="left:6000px; top:318px;"></div>
+
+      <!-- Meta -->
+      <div id="exit" style="left:6700px; top:230px;"></div>
+      <div class="platform" id="leibniz-platform" style="left:2100px; top:260px; width:200px; height: 60px;"></div>
+    </div>
+  </div>
+
+  <!-- Popup de preguntas -->
+  <div id="popup" class="hidden">
+    <div id="box">
+      <h2 id="qtitle">Pregunta</h2>
+      <p id="qtext"></p>
+      <div id="celebration-img" class="hidden"></div>
+      <input id="answer" placeholder="Escribe tu respuesta" />
+      <div class="controls">
+        <button id="submit">Enviar</button>
+        <button id="cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controles táctiles -->
+  <div class="touch-controls">
+    <div class="touch-left-right">
+      <button id="btnLeft" class="touch-btn"><img src="img/btn1.png" alt="Izquierda"></button>
+      <button id="btnRight" class="touch-btn"><img src="img/btn2.png" alt="Derecha"></button>
+    </div>
+    <div class="touch-jump">
+      <button id="btnJump" class="touch-btn"><img src="img/btn3.png" alt="Saltar"></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
